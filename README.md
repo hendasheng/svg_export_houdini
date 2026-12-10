@@ -1,8 +1,10 @@
-# SVG Export for Houdini · v0.1
+# SVG Export for Houdini · v0.2
+
+![SVG Export for Houdini](docs/images/svg_export_houdini.png)
 
 **简体中文** | [English](README.en.md)
 
-[下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1)
+[下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
 
 将 Houdini 中的平面多边形几何导出为 SVG 矢量文件。通过按钮手动导出，上游变化、接线和节点重新计算不会自动写文件。
 
@@ -12,7 +14,7 @@
 - 自动识别 XY、XZ、YZ 投影平面，也可手动选择。
 - 固定比例：**1 Houdini 单位 = 1000 SVG px**，保持长宽比例。
 - 根据投影后的包围盒设置画布及 `viewBox`。
-- 输出黑色填充的 SVG 路径，闭合多边形输出闭合路径。
+- 输出读取 Cd 颜色的 SVG 路径，无 Cd 时默认黑色，闭合多边形输出闭合路径。
 - 导出失败时通过 Houdini 状态栏提示，校验失败不覆盖目标文件。
 - 导出路径默认为空，不包含作者本地路径。
 
@@ -20,15 +22,15 @@
 
 开发环境为 Houdini 22.0.466（Windows），其他版本尚未完整验证。
 
-资产文件名：`svg_export.hdalc`。这是使用 Houdini Indie 创建的数字资产，其使用受 SideFX 相应许可约束。
+本地资产：[hda/svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)。Release v0.2 附件名为 `svg_export_v0.2.hdalc`，内容相同。这是使用 Houdini Indie 创建的数字资产，其使用受 SideFX 相应许可约束。
 
-当前发布版本为 **0.1**。请从上方 Release 下载资产，不要将 GitHub 自动生成的源码压缩包误认为 HDA。
+当前发布版本为 **0.2**。本地仓库可直接安装 `hda/svg_export_v0.2.hdalc`；也可从上方 Release 下载附件。
 
-显示名称为 `SVG Export 0.1`。为兼容已有实例，内部类型标识仍为 `lnlao::svg_export::1.0`；发布版本以资产元数据及 Release 标签为准。
+显示名称为 `SVG Export 0.2`。为兼容已有实例，内部类型标识仍为 `lnlao::svg_export::0.2`；发布版本以资产元数据及 Release 标签为准。
 
 ## 安装
 
-1. 从 [v0.1 Release](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1) 下载 `svg_export.hdalc`。
+1. 从 [v0.2 Release](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2) 下载 `svg_export_v0.2.hdalc`。
 2. 在 Houdini 中选择 **Assets → Install Asset Library…**，选择该文件并安装。
 3. 进入 Geometry 对象内部的 SOP 网络，按 **Tab** 搜索 **SVG Export**，创建节点。
 4. 将要导出的几何连接到节点的第一个输入口。
@@ -112,8 +114,8 @@ $HIP/outline.svg
 
 - 导出器处理 Polygon；NURBS、Bezier、打包几何等应先解包并转换为多边形。
 - 文字输出为几何轮廓，不保留可编辑字体文本。
-- 当前为黑色填充、无描边；代码中的线宽固定为 1，但无描边模式下不影响显示。
-- 每个多边形独立写为路径，尚未实现复合路径、孔洞合并、材质颜色或图层分组。带孔文字及嵌套轮廓需要在目标软件中检查。
+- 当前按 Cd 填充（缺省黑色）、无描边；代码中的线宽固定为 1，但无描边模式下不影响显示。
+- 每个多边形独立写为路径，尚未实现复合路径、孔洞合并、材质着色器或图层分组。带孔文字及嵌套轮廓需要在目标软件中检查。
 - 不提供相机投影、可见性计算、三维模型轮廓提取或自动展开。
 - 对开放折线，SVG 的填充显示可能与预期不同；当前主要面向闭合平面轮廓。
 - 本工具未将几何单位解释为米、厘米或毫米。
@@ -137,3 +139,25 @@ $HIP/outline.svg
 资产的 Houdini 许可类型与源码的开源许可证是两件事。`.hdalc` 不因公开发布而变为商业版 `.hda`。
 
 源码再分发及修改授权请以仓库后续提供的 `LICENSE` 为准；当前 README 不替作者选择或授予开源许可证。
+
+## 本地目录
+
+- `hda/`：带版本号的数字资产，当前为 `svg_export_v0.2.hdalc`。
+- `README.md`：中文说明。
+- `README.en.md`：英文说明。
+
+后续资产及文档以本仓库为维护位置；历史 Release 附件不会因本地重命名而自动变化。
+
+## v0.2：Cd 颜色
+
+本地资产：[hda/svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)，显示名称 SVG Export 0.2。v0.1 保留不变；顶部下载链接指向 v0.2。
+
+每条 SVG 路径优先使用 Primitive Cd，其次 Vertex Cd、Point Cd，最后 Detail Cd。点或顶点颜色按每个面的顶点取 RGB 算术平均，不生成渐变。没有 Cd 或颜色无效时输出黑色。RGB 按 0–1 读取，截取到有效范围并量化为 8 位十六进制；不做线性到 sRGB 转换。
+
+导出模块源码位于 src/svg_export.py；修改源码后需要同步到 HDA 的 PythonModule，文件不会自动加载。
+
+## 导出示例
+
+[查看 Cd 颜色导出示例](examples/svg_export_cd_example.svg)。这是实际导出的 SVG，可下载后用浏览器或矢量编辑器打开。
+
+![Cd 颜色导出示例](examples/svg_export_cd_example.svg)

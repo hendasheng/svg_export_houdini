@@ -1,0 +1,36 @@
+name: Publish SVG Export v0.2
+on:
+  push:
+    paths: ['.github/workflows/publish-v0.2.yml']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish HDA
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+          COMMIT_SHA: ${{ github.sha }}
+        run: |
+          python3 - <<'PY'
+          import os,json,urllib.request,urllib.error
+          from pathlib import Path
+          api="https://api.github.com/repos/"+os.environ["REPOSITORY"]
+          def req(url,data=None,kind="application/json"):
+              h={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"Accept":"application/vnd.github+json","User-Agent":"svg-export-release"}
+              if data is not None: h["Content-Type"]=kind
+              with urllib.request.urlopen(urllib.request.Request(url,data=data,headers=h)) as r: return json.load(r)
+          try: release=req(api+"/releases/tags/v0.2")
+          except urllib.error.HTTPError as e:
+              if e.code!=404: raise
+              body="## v0.2 — Cd colors / Cd 颜色\n\n- Read input Cd for SVG fill; black when absent.\n- Primitive > Vertex > Point > Detail priority; point/vertex colors are averaged per polygon.\n- 读取输入 Cd，无 Cd 默认黑色；支持面、顶点、点及 Detail 颜色。\n- Manual export, planarity validation and 1000 px/unit scale are preserved.\n\nDownload svg_export_v0.2.hdalc below. Install using Assets → Install Asset Library.\n下载下方附件，通过 Assets → Install Asset Library 安装。\n\nDeveloped with Houdini Indie 22.0.466 on Windows. See the bilingual README for limitations."
+              release=req(api+"/releases",json.dumps({"tag_name":"v0.2","target_commitish":os.environ["COMMIT_SHA"],"name":"SVG Export v0.2","body":body,"draft":False,"prerelease":False}).encode())
+          assets=req(api+"/releases/"+str(release["id"])+"/assets")
+          asset=next((a for a in assets if a["name"]=="svg_export_v0.2.hdalc"),None)
+          if asset is None:
+              asset=req(release["upload_url"].split("{")[0]+"?name=svg_export_v0.2.hdalc",Path("hda/svg_export_v0.2.hdalc").read_bytes(),"application/octet-stream")
+          print(asset["browser_download_url"])
+          PY
