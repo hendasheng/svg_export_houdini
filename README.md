@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.en.md)
 
-[下载 v0.1](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1) · [直接下载 HDA](https://github.com/hendasheng/svg_export_houdini/releases/download/v0.1/svg_export.hdalc)
+[下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1)
 
 将 Houdini 中的平面多边形几何导出为 SVG 矢量文件。通过按钮手动导出，上游变化、接线和节点重新计算不会自动写文件。
 
