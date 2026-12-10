@@ -22,7 +22,7 @@ Export planar polygon geometry from Houdini to SVG. Exporting is manual: connect
 
 Install the local [hda/svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc), or download **svg_export_v0.2.hdalc** from [Release v0.2](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2). The local versioned file and the existing Release attachment contain the same asset.
 
-Developed with **Houdini 22.0.466 on Windows**. Other versions have not been fully tested. This is an Indie asset (`.hdalc`), subject to the applicable SideFX license.
+**Verified to support Houdini 21 and later (Houdini 21+).** Versions earlier than Houdini 21 have not been verified. Developed with Houdini 22.0.466 on Windows. This is an Indie asset (`.hdalc`), subject to the applicable SideFX license.
 
 The display name is **SVG Export 0.2** and its metadata version is **0.2**. The internal operator identifier remains `lnlao::svg_export::0.2` for compatibility with existing instances; it is not the release version.
 
