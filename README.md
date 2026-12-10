@@ -161,3 +161,7 @@ $HIP/outline.svg
 [查看 Cd 颜色导出示例](examples/svg_export_cd_example.svg)。这是实际导出的 SVG，可下载后用浏览器或矢量编辑器打开。
 
 ![Cd 颜色导出示例](examples/svg_export_cd_example.svg)
+
+## 非 Indie 用户：从源码重建
+
+参阅 [AGENTS.md 重建指南](AGENTS.md)，在自己的 Houdini 许可环境下，使用 Python 和 VEX 源码创建对应版本的资产，无需加载 Indie 二进制。
