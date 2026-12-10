@@ -159,3 +159,7 @@ Module source: src/svg_export.py. Source edits must be synchronized to the HDA P
 [View the Cd color export example](examples/svg_export_cd_example.svg). This is an actual exported SVG; download it to open in a browser or vector editor.
 
 ![Cd color export example](examples/svg_export_cd_example.svg)
+
+## Rebuild for another Houdini license
+
+See [AGENTS.md](AGENTS.md) for a source-based rebuild using Python and VEX in your own licensed Houdini environment, without loading the Indie binary.
