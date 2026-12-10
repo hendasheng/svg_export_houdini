@@ -20,7 +20,7 @@
 
 ## 环境与资产文件
 
-开发环境为 Houdini 22.0.466（Windows），其他版本尚未完整验证。
+**已验证支持 Houdini 21 及以上版本（Houdini 21+）**。Houdini 21 之前的版本尚未验证。开发环境为 Houdini 22.0.466（Windows）。
 
 本地资产：[hda/svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)。Release v0.2 附件名为 `svg_export_v0.2.hdalc`，内容相同。这是使用 Houdini Indie 创建的数字资产，其使用受 SideFX 相应许可约束。
 
