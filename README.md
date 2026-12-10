@@ -1,4 +1,8 @@
-# SVG Export for Houdini
+# SVG Export for Houdini · v0.1
+
+**简体中文** | [English](README.en.md)
+
+[下载 v0.1](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1) · [直接下载 HDA](https://github.com/hendasheng/svg_export_houdini/releases/download/v0.1/svg_export.hdalc)
 
 将 Houdini 中的平面多边形几何导出为 SVG 矢量文件。通过按钮手动导出，上游变化、接线和节点重新计算不会自动写文件。
 
@@ -18,11 +22,13 @@
 
 资产文件名：`svg_export.hdalc`。这是使用 Houdini Indie 创建的数字资产，其使用受 SideFX 相应许可约束。
 
-**当前仓库尚未上传资产文件。以下安装步骤适用于取得该文件后。**
+当前发布版本为 **0.1**。请从上方 Release 下载资产，不要将 GitHub 自动生成的源码压缩包误认为 HDA。
+
+显示名称为 `SVG Export 0.1`。为兼容已有实例，内部类型标识仍为 `lnlao::svg_export::1.0`；发布版本以资产元数据及 Release 标签为准。
 
 ## 安装
 
-1. 下载 `svg_export.hdalc`。
+1. 从 [v0.1 Release](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1) 下载 `svg_export.hdalc`。
 2. 在 Houdini 中选择 **Assets → Install Asset Library…**，选择该文件并安装。
 3. 进入 Geometry 对象内部的 SOP 网络，按 **Tab** 搜索 **SVG Export**，创建节点。
 4. 将要导出的几何连接到节点的第一个输入口。
