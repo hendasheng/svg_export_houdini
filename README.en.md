@@ -2,7 +2,7 @@
 
 [简体中文](README.md) | **English**
 
-[Release v0.1](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1) · [Download HDA](https://github.com/hendasheng/svg_export_houdini/releases/download/v0.1/svg_export.hdalc)
+[Download](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.1)
 
 Export planar polygon geometry from Houdini to SVG. Exporting is manual: connecting geometry, changing upstream nodes, or recooking does not write files.
 
