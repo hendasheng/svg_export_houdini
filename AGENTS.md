@@ -5,7 +5,9 @@ This file guides contributors and coding agents working in this repository.
 
 ## Scope / 范围
 
-Current source version: **0.2**. The supplied binary is an Indie `.hdalc`.
+Current source version: **0.2**. **Verified compatibility: Houdini 21+. Versions earlier than Houdini 21 have not been verified.**
+
+已验证支持 Houdini 21 及以上版本；Houdini 21 之前的版本尚未验证。 The supplied binary is an Indie `.hdalc`.
 Users of another license edition can rebuild the node network from source and let their Houdini license determine the appropriate asset format. A commercial license may save commercial `.hda`; Indie and Apprentice have their respective restrictions. Follow current SideFX licensing terms. Renaming a suffix or editing a license header does not change licensing.
 
 当前源码版本为 **0.2**。非 Indie 用户可在自己的 Houdini 许可环境中新建节点，从源码重建资产；最终格式由自己的许可决定。不要通过改后缀或修改文件头尝试转换许可证。本指南不要求加载已发布的 Indie 二进制文件。
@@ -82,7 +84,7 @@ Do not place export code in a Python SOP cook script. Recooking, connecting inpu
 - Recooking without clicking Export leaves the output file unchanged.
 - Parse generated SVG as XML and visually inspect outlines and colors.
 - Save and reopen the asset; confirm the button still calls PythonModule and filename defaults remain empty.
-- Test the built asset in the actual target Houdini edition; this repository does not claim all editions/versions have been verified.
+- Test the built asset in the actual target Houdini edition; Houdini 21+ compatibility has been verified, but this does not imply every license edition and platform combination has been tested.
 
 ## Repository workflow / 仓库维护
 
