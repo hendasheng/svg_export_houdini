@@ -1,0 +1,37 @@
+i@is_planar = 0;
+f@planar_error = 0;
+s@check_message = "Input requires at least three points.";
+int count = npoints(0);
+float tol = max(length(getbbox_size(0))*1e-6, 1e-9);
+f@planar_tolerance = tol;
+if (count < 3) return;
+vector origin = point(0,"P",0);
+vector edge = 0;
+float farthest = 0;
+for(int i=0;i<count;i++){
+    vector p = point(0,"P",i);
+    if(!isfinite(p.x) || !isfinite(p.y) || !isfinite(p.z)){
+        s@check_message="Input contains invalid coordinates."; return;
+    }
+    vector d=p-origin;
+    if(length2(d)>farthest){farthest=length2(d);edge=d;}
+}
+s@check_message="Input is degenerate (points or a line).";
+if(length(edge)<=tol) return;
+vector direction=normalize(edge);
+vector normal=0;
+float maxline=0;
+for(int i=0;i<count;i++){
+    vector d=point(0,"P",i)-origin;
+    vector c=cross(direction,d);
+    if(length(c)>maxline){maxline=length(c);normal=c;}
+}
+if(maxline<=tol) return;
+normal=normalize(normal);
+float deviation=0;
+for(int i=0;i<count;i++)
+    deviation=max(deviation,abs(dot(point(0,"P",i)-origin,normal)));
+f@planar_error=deviation;
+v@plane_normal=normal;
+i@is_planar=deviation<=tol;
+s@check_message=i@is_planar ? "Planar input: OK." : "Input is not planar. Export blocked.";
