@@ -2,7 +2,7 @@
 
 ![SVG Export for Houdini](docs/images/svg_export_houdini.png)
 
-**English** | [简体中文](README.zh-CN.md) · [Download](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
+**English** | [简体中文](README.zh-CN.md)
 
 Export planar polygons to SVG with automatic or manual projection, `Cd` fill colors, and a fixed scale of **1 Houdini unit = 1000 px**. Only the export button writes files; connecting or recooking geometry does not.
 
@@ -10,7 +10,7 @@ Export planar polygons to SVG with automatic or manual projection, `Cd` fill col
 
 **Verified with Houdini 21+. Earlier versions are unverified.** Developed with Houdini 22.0.466 on Windows.
 
-1. Download the Release asset or use [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc) from this repository.
+1. Download from [Release](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2), or use [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc) from this repository.
 2. Install via **Assets → Install Asset Library…**. The installation scope determines availability in future sessions.
 3. In a Geometry object's SOP network, press **Tab**, find **SVG Export**, and connect geometry to its first input.
 

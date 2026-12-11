@@ -2,7 +2,7 @@
 
 ![SVG Export for Houdini](docs/images/svg_export_houdini.png)
 
-[English](README.md) | **简体中文** · [下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
+[English](README.md) | **简体中文**
 
 将平面多边形导出为 SVG：自动或手动选择投影平面，读取 `Cd` 填充颜色，固定 **1 Houdini 单位 = 1000 px**。仅点击按钮时导出，接线和重新计算不会写文件。
 
@@ -10,7 +10,7 @@
 
 **已验证支持 Houdini 21+；更早版本尚未验证。** 开发环境：Houdini 22.0.466 / Windows。
 
-1. 从 Release 下载，或使用仓库中的 [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)。
+1. 从 [Release 下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)，或使用仓库中的 [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)。
 2. 在 **Assets → Install Asset Library…** 中安装；安装范围决定后续会话是否可用。
 3. 进入 Geometry 的 SOP 网络，按 **Tab** 搜索 **SVG Export**，连接待导出的几何到第一输入。
 
