@@ -2,94 +2,94 @@
 
 ![SVG Export for Houdini](docs/images/svg_export_houdini.png)
 
-**简体中文** | [English](README.en.md) · [下载](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
+**English** | [简体中文](README.zh-CN.md) · [Download](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
 
-将平面多边形导出为 SVG：自动或手动选择投影平面，读取 `Cd` 填充颜色，固定 **1 Houdini 单位 = 1000 px**。仅点击按钮时导出，接线和重新计算不会写文件。
+Export planar polygons to SVG with automatic or manual projection, `Cd` fill colors, and a fixed scale of **1 Houdini unit = 1000 px**. Only the export button writes files; connecting or recooking geometry does not.
 
-## 兼容与安装
+## Compatibility and installation
 
-**已验证支持 Houdini 21+；更早版本尚未验证。** 开发环境：Houdini 22.0.466 / Windows。
+**Verified with Houdini 21+. Earlier versions are unverified.** Developed with Houdini 22.0.466 on Windows.
 
-1. 从 Release 下载，或使用仓库中的 [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc)。
-2. 在 **Assets → Install Asset Library…** 中安装；安装范围决定后续会话是否可用。
-3. 进入 Geometry 的 SOP 网络，按 **Tab** 搜索 **SVG Export**，连接待导出的几何到第一输入。
+1. Download the Release asset or use [svg_export_v0.2.hdalc](hda/svg_export_v0.2.hdalc) from this repository.
+2. Install via **Assets → Install Asset Library…**. The installation scope determines availability in future sessions.
+3. In a Geometry object's SOP network, press **Tab**, find **SVG Export**, and connect geometry to its first input.
 
-资产显示名为 **SVG Export 0.2**，类型标识为 `lnlao::svg_export::0.2`。v0.1 文件保留供历史版本使用。
+Display name: **SVG Export 0.2**. Operator type: `lnlao::svg_export::0.2`. The v0.1 asset is retained for historical use.
 
-## 使用
+## Usage
 
-1. 输入共面的 Polygon 几何，如轮廓或多边形文字。
-2. 填写完整的 `.svg` 路径，例如 `$HIP/outline.svg`；目录须已存在。
-3. 选择 **Auto** 或 **XY / XZ / YZ**，点击 **Export SVG**。
-4. 查看状态栏结果，用浏览器或矢量编辑器打开文件。
+1. Supply coplanar Polygon geometry, such as outlines or polygon text.
+2. Enter a complete `.svg` path, for example `$HIP/outline.svg`. The folder must exist.
+3. Choose **Auto** or **XY / XZ / YZ**, then click **Export SVG**.
+4. Check the status bar and open the file in a browser or vector editor.
 
-再次导出会替换同路径文件；校验失败不覆盖文件。
+Exporting again replaces the same file. Validation failures do not overwrite it.
 
-| 参数 | 作用 |
+| Parameter | Purpose |
 | --- | --- |
-| Filename | 保存路径，支持 `$HIP` 等变量，默认留空 |
-| Projection Plane / Axis | Auto、XY、XZ 或 YZ |
-| Export SVG | 校验并导出当前帧 |
+| Filename | Output path; supports variables such as `$HIP`; empty by default |
+| Projection Plane / Axis | Auto, XY, XZ or YZ |
+| Export SVG | Validate and export the current frame |
 
-### 颜色
+### Colors
 
-按 **Primitive → Vertex → Point → Detail** 优先级读取 `Cd`。顶点或点颜色按每个面的顶点取 RGB 平均值，每条路径使用一种填充色，不生成渐变。缺少或无效的 `Cd` 使用黑色。
+`Cd` priority is **Primitive → Vertex → Point → Detail**. Vertex/point RGB values are averaged over each polygon's vertices, producing one solid color per path. Missing or invalid `Cd` defaults to black; gradients are not generated.
 
-RGB 截取到 0–1，量化为 8 位十六进制，不做线性到 sRGB 转换。当前无描边；固定线宽 1 在无描边时不影响显示。
+RGB values are clamped to 0–1 and quantized to 8-bit hex, without linear-to-sRGB conversion. Paths have no stroke; the fixed stroke width of 1 has no visible effect.
 
-### 尺寸与投影
+### Scale and projection
 
-宽 2、高 1 的几何导出为 **2000 × 1000 px**。画布及 `viewBox` 自动匹配包围盒，长宽比不变；这不是毫米尺寸，打印或切割前需确认物理尺寸。
+A 2 × 1 shape exports as **2000 × 1000 px**. Canvas and `viewBox` fit the projected bounds without changing aspect ratio. This is not a physical millimeter scale; check dimensions before printing or cutting.
 
-| 平面 | SVG 水平轴 | 纵向来源 |
+| Plane | SVG horizontal axis | Vertical source |
 | --- | --- | --- |
 | XY | X | Y |
 | XZ | X | Z |
 | YZ | Y | Z |
 
-纵向翻转以适配 SVG 坐标，几何平移到画布内，不保留原场景绝对位置。Auto 仅识别轴向平面；倾斜平面需手动投影，可能产生尺寸缩短，不等同于展开。
+The vertical axis is flipped for SVG coordinates, and geometry is translated into the canvas. Absolute scene position is not preserved. Auto recognizes axis-aligned planes only; manually projecting a tilted plane can shorten dimensions and is not unfolding.
 
-## 输入检查与限制
+## Validation and limitations
 
-- 所有点须共面；多个共面图形可一起导出，不同高度的平行面不可以。手动投影也不跳过检查。
-- 空输入、点数不足、退化直线、无效坐标及非共面输入会被拦截。容差为包围盒对角线的 `1e-6`，最小 `1e-9`。
-- 仅处理 Polygon。打包几何先解包，NURBS / Bezier 先转换为多边形。
-- 每个面独立输出路径；不支持复合路径、孔洞合并、材质着色器或图层分组。带孔文字与嵌套轮廓需在目标软件中检查、处理。
-- 文字导出为轮廓，不保留可编辑字体。主要面向闭合轮廓，开放折线的填充可能不符合预期。
-- 不支持相机投影、遮挡判断、三维轮廓提取或自动展开。
+- All points must be coplanar. Separate coplanar shapes are allowed; parallel faces at different elevations are not. Manual projection does not bypass validation.
+- Empty, insufficient, degenerate, invalid or nonplanar input is blocked. Tolerance is `1e-6` times the bounding-box diagonal, with a minimum of `1e-9`.
+- Polygon primitives only. Unpack packed geometry and convert NURBS / Bezier first.
+- Each polygon becomes a separate path. Compound paths, hole merging, material shaders and layer grouping are unsupported. Inspect and correct text holes and nested outlines in the target editor.
+- Text becomes outlines, not editable font text. Closed outlines are intended; open-polyline filling may be unexpected.
+- No camera projection, occlusion solving, 3D silhouette extraction or automatic unfolding.
 
-未生成文件时，先检查扩展名、目录及状态栏提示；孔洞被填满时，需在矢量编辑器中处理路径关系。
+If no file appears, check the extension, folder and status-bar message. Filled holes require correcting path relationships in a vector editor.
 
-## 示例
+## Example
 
-[查看或下载实际导出的 SVG](examples/svg_export_cd_example.svg)
+[View or download an actual SVG export](examples/svg_export_cd_example.svg)
 
-![Cd 颜色导出示例](examples/svg_export_cd_example.svg)
+![Cd color export example](examples/svg_export_cd_example.svg)
 
-## 源码与重建
+## Source and rebuilding
 
 ```text
-输入 → CHECK_PLANAR（Detail VEX）→ output0
+Input → CHECK_PLANAR (Detail VEX) → output0
 ```
 
-VEX 负责检查；按钮调用 PythonModule 的 `export_svg`，负责投影和写文件。检查结果可在 Geometry Spreadsheet 的 Detail 页查看：
+VEX validates the input; the button calls PythonModule's `export_svg` for projection and file writing. Inspect these Detail attributes in the Geometry Spreadsheet:
 
-| 属性 | 含义 |
+| Attribute | Meaning |
 | --- | --- |
-| is_planar | 是否通过 |
-| planar_error / planar_tolerance | 最大离面距离 / 容差 |
-| plane_normal | 非退化输入的参考法线 |
-| check_message | 结果或失败原因 |
+| is_planar | Validation result |
+| planar_error / planar_tolerance | Maximum plane distance / tolerance |
+| plane_normal | Reference normal for nondegenerate input |
+| check_message | Result or failure reason |
 
-| 目录 / 文件 | 内容 |
+| Directory / file | Contents |
 | --- | --- |
-| `hda/` | 按版本保存的资产 |
-| `src/svg_export.py` | Python 导出模块 |
-| `src/check_planar.vfl` | VEX 平面检查 |
-| `examples/` / `docs/images/` | 导出示例 / 文档图片 |
+| `hda/` | Versioned assets |
+| `src/svg_export.py` | Python export module |
+| `src/check_planar.vfl` | VEX planarity check |
+| `examples/` / `docs/images/` | Export examples / documentation images |
 
-源码不会自动加载，修改后须同步到 HDA 的 PythonModule 或 Wrangle。非 Indie 用户可按 [AGENTS.md 中英文重建指南](AGENTS.md)，在自己的许可环境中从源码创建对应格式的资产。
+Source files are not loaded automatically. Synchronize edits to the HDA PythonModule or Wrangle. For another Houdini license edition, follow the [bilingual AGENTS.md rebuild guide](AGENTS.md) to build from source in your own licensed environment.
 
-## 许可
+## Licensing
 
-`.hdalc` 受 SideFX Indie 许可约束，公开发布不会将其变为商业版 `.hda`。源码授权与资产许可独立；仓库尚未指定开源许可证，再分发与修改条款以未来的 `LICENSE` 为准。
+The `.hdalc` is subject to SideFX Indie licensing; publishing it does not make it a commercial `.hda`. Source licensing is separate. No open-source license has been specified yet; redistribution and modification terms will be defined by a future `LICENSE`.
