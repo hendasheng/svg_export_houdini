@@ -2,7 +2,7 @@
 
 ![SVG Export for Houdini](docs/images/svg_export_houdini.png)
 
-[简体中文](README.md) | **English** · [Download](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
+**English** | [简体中文](README.zh-CN.md) · [Download](https://github.com/hendasheng/svg_export_houdini/releases/tag/v0.2)
 
 Export planar polygons to SVG with automatic or manual projection, `Cd` fill colors, and a fixed scale of **1 Houdini unit = 1000 px**. Only the export button writes files; connecting or recooking geometry does not.
 
